@@ -1,30 +1,27 @@
-# Yazid Personal Website V2 — Vercel
+YAZID PERSONAL WEBSITE V3
 
-## Yang sudah disiapkan
-- Website statis HTML/CSS/JS.
-- API AI server-side memakai OpenAI Responses API. API key tidak dikirim ke browser.
-- Login admin server-side dengan cookie HttpOnly, Secure, SameSite=Lax.
-- Penyimpanan teks perkenalan/game di Upstash Redis.
-- Music player: pilih file audio dari perangkat.
-- Galeri foto saat ini masih bersifat lokal di browser; belum disimpan permanen ke cloud.
+ISI PROJECT
+- index.html: website utama, mempertahankan desain V2.
+- api/admin/login.js, session.js, logout.js: autentikasi admin dengan cookie HttpOnly.
+- api/content.js: membaca/menyimpan teks, lagu, dan daftar foto.
+- api/upload.js: upload file melalui Vercel Blob.
+- api/_auth.js: pembuatan dan pemeriksaan sesi.
 
-## Yang harus disiapkan sebelum deploy
-1. Buat project Vercel dan import folder/repository ini.
-2. Buat database Redis di Upstash, lalu ambil REST URL dan REST Token.
-3. Buat API key OpenAI dari dashboard OpenAI.
-4. Di Vercel > Project > Settings > Environment Variables, tambahkan:
-   - `OPENAI_API_KEY`
-   - `OPENAI_MODEL` (opsional; default `gpt-5.5`)
-   - `ADMIN_PASSWORD` (password admin yang kuat dan unik)
-   - `SESSION_SECRET` (string acak panjang minimal 32 karakter)
-   - `UPSTASH_REDIS_REST_URL`
-   - `UPSTASH_REDIS_REST_TOKEN`
-5. Redeploy setelah environment variables ditambahkan.
+PENTING: jangan masukkan password ke index.html atau file JavaScript.
 
-## Penting
-- Jangan kirim API key, password admin, atau SESSION_SECRET ke chat atau masukkan ke file HTML.
-- OpenAI API dan layanan database mungkin memerlukan akun, batas penggunaan, atau billing tersendiri.
-- Jangan gunakan password yang sama dengan akun pribadi lain.
-- AI baru berfungsi setelah `OPENAI_API_KEY` valid dan model yang dipilih tersedia untuk akun API.
-- Admin login dan penyimpanan teks online baru aktif setelah semua environment variables di atas dipasang.
-- Foto galeri dan file lagu yang dipilih tidak otomatis terunggah ke cloud.
+PERSIAPAN DI VERCEL
+1. Di Vercel, buka project yazid-personal-website.
+2. Buka Storage, buat Blob Store, lalu hubungkan ke project. Vercel akan menambahkan BLOB_READ_WRITE_TOKEN.
+3. Buka Settings > Environment Variables.
+4. Tambahkan ADMIN_PASSWORD dengan password baru yang panjang dan hanya kamu yang tahu. Jangan gunakan password yang pernah ditulis di chat.
+5. Tambahkan SESSION_SECRET berupa string acak panjang (minimal 32 karakter). Buat berbeda dari ADMIN_PASSWORD.
+6. Simpan variabel untuk Production (dan Preview jika diperlukan), lalu Redeploy project.
+
+DEPLOY
+Unggah isi folder project ini ke root repository GitHub yang sama (index.html menggantikan file lama; folder api/ dan package.json ikut diunggah). Jangan mengunggah file rahasia atau .env.
+
+CATATAN
+- Password tidak di-hardcode di website; login diverifikasi oleh server.
+- Cookie sesi memakai HttpOnly, Secure, SameSite=Lax dan kedaluwarsa 8 jam.
+- Penyimpanan foto/lagu menggunakan Vercel Blob; perlu Blob Store terhubung dan token aktif.
+- AI Terminal tetap demo sampai endpoint AI dan API key server-side ditambahkan secara terpisah.
